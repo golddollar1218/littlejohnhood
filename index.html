@@ -3,29 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Little John</title>
+    <title>Little John — $JOHN</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="icon" type="image/png" href="asset/logo.png" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <div class="ambient-glow" aria-hidden="true"></div>
+    <div class="forest-mist" aria-hidden="true"></div>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <canvas id="sparkCanvas" class="spark-canvas" aria-hidden="true"></canvas>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <div class="floating-deco" aria-hidden="true">
+      <svg class="deco deco-1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 8 4 10 4 14a8 8 0 0016 0c0-4-4-6-8-12z"/></svg>
+      <svg class="deco deco-2" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12l14-8-4 9 4 9-14-8 6-1z"/></svg>
+      <svg class="deco deco-3" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3l2 6 6 1-5 4 2 7-5-4-5 4 2-7-5-4 6-1z"/></svg>
+      <svg class="deco deco-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8 8 4 10 4 14a8 8 0 0016 0c0-4-4-6-8-12z"/></svg>
+      <svg class="deco deco-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 18l8-14 2 6 6 1-10 13 2-8z"/></svg>
+    </div>
 
     <nav class="navbar" id="navbar">
       <div class="nav-inner">
         <a href="#" class="nav-brand">
-          <img src="asset/logo.png" alt="Little John" class="nav-logo" />
+          <span class="nav-logo-ring">
+            <img src="asset/logo.png" alt="Little John" class="nav-logo" />
+          </span>
           <span class="nav-title">JOHN</span>
         </a>
         <div class="nav-links">
+          <a href="#memes">Memes</a>
           <a href="#about">About</a>
+          <a href="#heist">How to Buy</a>
           <a href="#tokenomics">Tokenomics</a>
-          <a href="#community">Community</a>
+          <a href="#faq">FAQ</a>
           <a href="#chart">Chart</a>
         </div>
         <div class="nav-actions">
@@ -34,7 +50,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="nav-buy-btn"
-          >Buy Now</a>
+          ><span>Buy Now</span></a>
           <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
             <span></span>
             <span></span>
@@ -48,65 +64,350 @@
         <div class="hero-banner">
           <img src="asset/banner.png" alt="Little John Banner" class="banner-img" />
           <div class="hero-overlay"></div>
+          <div class="hero-shine" aria-hidden="true"></div>
+        </div>
+        <div class="hero-ornaments" aria-hidden="true">
+          <span class="leaf leaf-1"></span>
+          <span class="leaf leaf-2"></span>
+          <span class="leaf leaf-3"></span>
+          <span class="ember ember-1"></span>
+          <span class="ember ember-2"></span>
+          <span class="ember ember-3"></span>
         </div>
         <div class="hero-content">
-          <h1 class="hero-title">Little John</h1>
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Most Wanted on Robinhood Chain
+          </div>
+          <p class="rail-label">// MERRY FILE #001</p>
+          <h1 class="hero-title">
+            <span class="hero-title-shine">Little John</span>
+          </h1>
+          <div class="ornament-line" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2H22l-6 4.8 2.4 7.2L12 16.4 5.6 21.2 8 14 2 9.2h7.6z"/></svg>
+            <span></span>
+          </div>
+          <p class="hero-tagline">Steal from the whales. Feed the merry men.</p>
           <p class="hero-subtitle">
-            The loyal right-hand man of Robin Hood, bringing courage, strength, and legendary outlaw spirit to the Robinhood Chain
+            The loyal right-hand of Robin Hood — courage, strength, and outlaw spirit, now live on the Robinhood Chain.
           </p>
           <div class="hero-actions">
-            <a href="#community" class="btn btn-primary">Join Community</a>
-            <a href="#chart" class="btn btn-secondary">View Chart</a>
+            <a
+              href="https://app.uniswap.org/swap?chain=robinhood&inputCurrency=NATIVE&outputCurrency=0xe170dc96ca10103e0d4c5d9293c5a3a72ee365a5"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-stamp"
+            ><span>Buy $JOHN</span></a>
+            <a href="#memes" class="btn btn-secondary btn-stamp">View Memes</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-label">// CHAIN</span>
+              <span class="hero-stat-value">Robinhood</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">// STATUS</span>
+              <span class="hero-stat-value live">LIVE</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">// TICKER</span>
+              <span class="hero-stat-value">$JOHN</span>
+            </div>
           </div>
         </div>
+        <a href="#memes" class="scroll-hint" aria-label="Scroll down">
+          <span class="scroll-hint-mouse"></span>
+        </a>
       </section>
 
-      <section class="section" id="about">
+      <div class="ticker-bar" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>$JOHN</span>
+            <span>Merry Men</span>
+            <span>Steal from the Charts</span>
+            <span>Give to the Crew</span>
+            <span>Robinhood Chain</span>
+            <span>0% Tax</span>
+            <span>LP Burned</span>
+            <span>Courage · Strength · Loyalty</span>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span>$JOHN</span>
+            <span>Merry Men</span>
+            <span>Steal from the Charts</span>
+            <span>Give to the Crew</span>
+            <span>Robinhood Chain</span>
+            <span>0% Tax</span>
+            <span>LP Burned</span>
+            <span>Courage · Strength · Loyalty</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="section-bleed section memes-section" id="memes">
+        <div class="section-bg" aria-hidden="true">
+          <img src="asset/bg/bg-memes.png" alt="" loading="lazy" decoding="async" />
+          <div class="section-bg-veil"></div>
+        </div>
+        <div class="section-inner">
         <div class="section-header reveal">
-          <span class="section-eyebrow">The Legend</span>
-          <h2 class="section-title">About Little John</h2>
+          <span class="rail-label">// 16 SCENES</span>
+          <h2 class="section-title">Merry Memes</h2>
+          <p class="section-lead">
+            Scene by scene. Heist by heist. Tap any panel to zoom in.
+          </p>
+        </div>
+        <div class="meme-gallery" id="memeGallery">
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-phone-moon.png" data-caption="To the Moon" style="--delay:0s">
+            <span class="meme-scene">// 01</span>
+            <img src="asset/twitter/meme-phone-moon.png" alt="Little John checking moon chart on phone" loading="lazy" />
+            <span class="meme-card-overlay"><span>To the Moon</span></span>
+          </button>
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-chart-study.png" data-caption="Chart Study" style="--delay:0.04s">
+            <span class="meme-scene">// 02</span>
+            <img src="asset/twitter/meme-chart-study.png" alt="Little John studying the chart" loading="lazy" />
+            <span class="meme-card-overlay"><span>Chart Study</span></span>
+          </button>
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-hold-class.png" data-caption="Hold Class" style="--delay:0.08s">
+            <span class="meme-scene">// 03</span>
+            <img src="asset/twitter/meme-hold-class.png" alt="Little John teaching diamond hands" loading="lazy" />
+            <span class="meme-card-overlay"><span>Hold Class</span></span>
+          </button>
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-honey-haul.png" data-caption="Honey Haul" style="--delay:0.12s">
+            <span class="meme-scene">// 04</span>
+            <img src="asset/twitter/meme-honey-haul.png" alt="Little John hauling honey bags" loading="lazy" />
+            <span class="meme-card-overlay"><span>Honey Haul</span></span>
+          </button>
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-give-to-poor.png" data-caption="Give to the Poor" style="--delay:0.05s">
+            <span class="meme-scene">// 05</span>
+            <img src="asset/twitter/meme-give-to-poor.png" alt="Little John giving to the poor" loading="lazy" />
+            <span class="meme-card-overlay"><span>Give to the Poor</span></span>
+          </button>
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-arm-wrestle.png" data-caption="Arm Wrestle" style="--delay:0.09s">
+            <span class="meme-scene">// 06</span>
+            <img src="asset/twitter/meme-arm-wrestle.png" alt="Little John arm wrestling" loading="lazy" />
+            <span class="meme-card-overlay"><span>Arm Wrestle</span></span>
+          </button>
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-tug-of-war.png" data-caption="Tug of War" style="--delay:0.13s">
+            <span class="meme-scene">// 07</span>
+            <img src="asset/twitter/meme-tug-of-war.png" alt="Little John in a tug of war" loading="lazy" />
+            <span class="meme-card-overlay"><span>Tug of War</span></span>
+          </button>
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-creek-leap.png" data-caption="Creek Leap" style="--delay:0.17s">
+            <span class="meme-scene">// 08</span>
+            <img src="asset/twitter/meme-creek-leap.png" alt="Little John leaping over a creek" loading="lazy" />
+            <span class="meme-card-overlay"><span>Creek Leap</span></span>
+          </button>
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-rope-bridge.png" data-caption="Rope Bridge" style="--delay:0.06s">
+            <span class="meme-scene">// 09</span>
+            <img src="asset/twitter/meme-rope-bridge.png" alt="Little John on a rope bridge" loading="lazy" />
+            <span class="meme-card-overlay"><span>Rope Bridge</span></span>
+          </button>
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-mud-surf.png" data-caption="Mud Surf" style="--delay:0.1s">
+            <span class="meme-scene">// 10</span>
+            <img src="asset/twitter/meme-mud-surf.png" alt="Little John surfing through mud" loading="lazy" />
+            <span class="meme-card-overlay"><span>Mud Surf</span></span>
+          </button>
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-upside-tree.png" data-caption="Upside Tree" style="--delay:0.14s">
+            <span class="meme-scene">// 11</span>
+            <img src="asset/twitter/meme-upside-tree.png" alt="Little John hanging upside down from a tree" loading="lazy" />
+            <span class="meme-card-overlay"><span>Upside Tree</span></span>
+          </button>
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-stuck-window.png" data-caption="Stuck Window" style="--delay:0.18s">
+            <span class="meme-scene">// 12</span>
+            <img src="asset/twitter/meme-stuck-window.png" alt="Little John stuck in a window" loading="lazy" />
+            <span class="meme-card-overlay"><span>Stuck Window</span></span>
+          </button>
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-bad-hiding.png" data-caption="Bad Hiding" style="--delay:0.07s">
+            <span class="meme-scene">// 13</span>
+            <img src="asset/twitter/meme-bad-hiding.png" alt="Little John hiding poorly behind a tree" loading="lazy" />
+            <span class="meme-card-overlay"><span>Bad Hiding</span></span>
+          </button>
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-bad-archer.png" data-caption="Bad Archer" style="--delay:0.11s">
+            <span class="meme-scene">// 14</span>
+            <img src="asset/twitter/meme-bad-archer.png" alt="Little John as a bad archer" loading="lazy" />
+            <span class="meme-card-overlay"><span>Bad Archer</span></span>
+          </button>
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-sleeping-bags.png" data-caption="Sleeping Bags" style="--delay:0.15s">
+            <span class="meme-scene">// 15</span>
+            <img src="asset/twitter/meme-sleeping-bags.png" alt="Little John sleeping on bags" loading="lazy" />
+            <span class="meme-card-overlay"><span>Sleeping Bags</span></span>
+          </button>
+          <button type="button" class="meme-card reveal" data-src="asset/twitter/meme-slippery-bags.png" data-caption="Slippery Bags" style="--delay:0.19s">
+            <span class="meme-scene">// 16</span>
+            <img src="asset/twitter/meme-slippery-bags.png" alt="Little John slipping on bags" loading="lazy" />
+            <span class="meme-card-overlay"><span>Slippery Bags</span></span>
+          </button>
+        </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-diamond"></span>
+        <span class="divider-line"></span>
+      </div>
+
+      <section class="section-bleed section" id="about">
+        <div class="section-bg" aria-hidden="true">
+          <img src="asset/bg/bg-about.png" alt="" loading="lazy" decoding="async" />
+          <div class="section-bg-veil"></div>
+        </div>
+        <div class="section-inner">
+        <div class="section-header reveal">
+          <span class="rail-label">// THE LEGEND</span>
+          <h2 class="section-title">About John</h2>
         </div>
         <div class="about-body reveal">
-          <img src="asset/logo.png" alt="Little John" class="about-portrait" />
+          <div class="about-portrait-wrap">
+            <div class="about-portrait-ring"></div>
+            <div class="about-portrait-glow"></div>
+            <img src="asset/logo.png" alt="Little John" class="about-portrait" />
+            <span class="wanted-stamp">WANTED</span>
+          </div>
           <p class="about-lead">
-            <strong>JOHN</strong> is Little John—the fearless right-hand man of Robin Hood, carrying the legacy of the Merry Men into the Robinhood Chain.
+            <strong>JOHN</strong> is Little John — fearless right-hand of Robin Hood. They built the walls high. Then the merry bear showed up, carrying courage into the Robinhood Chain.
           </p>
           <ul class="about-traits">
-            <li>Courage</li>
-            <li>Strength</li>
-            <li>Loyalty</li>
+            <li>
+              <span class="trait-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.5 4L20 9.5M9.5 4L4 9.5M12 6v14M8 20h8"/></svg>
+              </span>
+              Courage
+            </li>
+            <li>
+              <span class="trait-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/></svg>
+              </span>
+              Strength
+            </li>
+            <li>
+              <span class="trait-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16M8 8c0-2 1.5-3.5 4-3.5S16 6 16 8c0 3-4 3-4 6"/></svg>
+              </span>
+              Loyalty
+            </li>
           </ul>
+        </div>
         </div>
       </section>
 
-      <section class="section" id="tokenomics">
+      <div class="section-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-diamond"></span>
+        <span class="divider-line"></span>
+      </div>
+
+      <section class="section-bleed section heist-section" id="heist">
+        <div class="section-bg" aria-hidden="true">
+          <img src="asset/bg/bg-heist.png" alt="" loading="lazy" decoding="async" />
+          <div class="section-bg-veil"></div>
+        </div>
+        <div class="hazard-tape" aria-hidden="true"></div>
+        <div class="section-inner">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Economics</span>
+          <span class="rail-label">// ENTER THE FOREST</span>
+          <h2 class="section-title">How to Buy</h2>
+          <p class="section-lead">Three moves. No castle guards. Get in before the next green candle.</p>
+        </div>
+        <div class="heist-steps">
+          <article class="heist-step reveal" style="--delay:0s">
+            <span class="heist-num">01</span>
+            <h3>Get a Wallet</h3>
+            <p>Grab MetaMask or your favorite wallet. Fund it with crypto — you’re joining the merry men.</p>
+          </article>
+          <article class="heist-step reveal" style="--delay:0.08s">
+            <span class="heist-num">02</span>
+            <h3>Open Uniswap</h3>
+            <p>Switch to <strong>Robinhood Chain</strong>. Hit Buy Now — the forest bridge is already lit.</p>
+          </article>
+          <article class="heist-step reveal" style="--delay:0.16s">
+            <span class="heist-num">03</span>
+            <h3>Swap for $JOHN</h3>
+            <p>Paste the CA, pick your bag, confirm. Optionally hold forever like a true outlaw.</p>
+          </article>
+        </div>
+        <div class="heist-actions reveal">
+          <a
+            href="https://app.uniswap.org/swap?chain=robinhood&inputCurrency=NATIVE&outputCurrency=0xe170dc96ca10103e0d4c5d9293c5a3a72ee365a5"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-stamp"
+          >Buy $JOHN Now</a>
+        </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-diamond"></span>
+        <span class="divider-line"></span>
+      </div>
+
+      <section class="section-bleed section" id="tokenomics">
+        <div class="section-bg" aria-hidden="true">
+          <img src="asset/bg/bg-tokenomics.png" alt="" loading="lazy" decoding="async" />
+          <div class="section-bg-veil"></div>
+        </div>
+        <div class="section-inner">
+        <div class="section-header reveal">
+          <span class="rail-label">// THE LOOT SHEET</span>
           <h2 class="section-title">Tokenomics</h2>
+          <p class="section-lead">Take nothing from the crew. Clean numbers stacked like gold bars.</p>
         </div>
 
         <div class="tokenomics-metrics">
-          <div class="token-metric reveal">
+          <div class="token-metric reveal" style="--delay: 0s">
+            <div class="metric-glow" aria-hidden="true"></div>
             <span class="token-metric-label">Total Supply</span>
             <span class="token-metric-value">1,000,000,000</span>
+            <span class="token-metric-note">$JOHN</span>
           </div>
-          <div class="token-metric reveal">
+          <div class="token-metric reveal" style="--delay: 0.1s">
+            <div class="metric-glow" aria-hidden="true"></div>
             <span class="token-metric-label">Buy / Sell Tax</span>
             <span class="token-metric-value">0% / 0%</span>
+            <span class="token-metric-note">No hidden traps</span>
           </div>
-          <div class="token-metric reveal">
+          <div class="token-metric reveal" style="--delay: 0.2s">
+            <div class="metric-glow" aria-hidden="true"></div>
             <span class="token-metric-label">Liquidity</span>
             <span class="token-metric-value">Burned</span>
+            <span class="token-metric-note">Locked forever</span>
           </div>
+        </div>
+
+        <div class="bandit-code reveal">
+          <h3 class="rail-label">// MERRY CODE</h3>
+          <ul>
+            <li><span>→</span> 0% buy tax, 0% sell tax — no castle fees.</li>
+            <li><span>→</span> LP burned at launch. Trust the forest, not the middleman.</li>
+            <li><span>→</span> Always verify the CA before you raid.</li>
+            <li><span>→</span> DYOR. NFA. This is a meme — and a legend.</li>
+          </ul>
+        </div>
         </div>
       </section>
 
-      <section class="section community-section" id="community">
+      <div class="section-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-diamond"></span>
+        <span class="divider-line"></span>
+      </div>
+
+      <section class="section-bleed section community-section" id="community">
+        <div class="section-bg" aria-hidden="true">
+          <img src="asset/bg/bg-community.png" alt="" loading="lazy" decoding="async" />
+          <div class="section-bg-veil"></div>
+        </div>
+        <div class="section-inner">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Connect</span>
+          <span class="rail-label">// JOIN THE CREW</span>
           <h2 class="section-title">Join the Community</h2>
           <p class="section-lead">
-            Stay close to the Merry Men — follow the latest raids and track $JOHN live.
+            Stay close to the Merry Men — follow the raids and track $JOHN live.
           </p>
         </div>
         <div class="social-grid">
@@ -117,8 +418,9 @@
             class="social-card reveal"
             aria-label="X (Twitter)"
           >
-            <div class="social-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor">
+            <div class="social-shine" aria-hidden="true"></div>
+            <div class="social-icon brand-icon-wrap x-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
                 />
@@ -137,8 +439,9 @@
             class="social-card reveal"
             aria-label="DexScreener"
           >
-            <div class="social-icon dex-icon-wrap">
-              <img src="dexscreener.webp" alt="" class="dex-icon" />
+            <div class="social-shine" aria-hidden="true"></div>
+            <div class="social-icon brand-icon-wrap">
+              <img src="asset/dexscreener-logo.png" alt="" class="brand-icon-img" width="52" height="52" />
             </div>
             <div class="social-info">
               <span class="social-name">DexScreener</span>
@@ -147,14 +450,27 @@
             <span class="social-cta">Chart</span>
           </a>
         </div>
+        </div>
       </section>
 
-      <section class="section ca-section">
+      <div class="section-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-diamond"></span>
+        <span class="divider-line"></span>
+      </div>
+
+      <section class="section-bleed section ca-section" id="ca">
+        <div class="section-bg" aria-hidden="true">
+          <img src="asset/bg/bg-ca.png" alt="" loading="lazy" decoding="async" />
+          <div class="section-bg-veil"></div>
+        </div>
+        <div class="section-inner">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Token</span>
+          <span class="rail-label">// VERIFY BEFORE YOU RAID</span>
           <h2 class="section-title">Contract Address</h2>
         </div>
         <div class="ca-card reveal">
+          <div class="ca-card-border" aria-hidden="true"></div>
           <div class="ca-input-wrap">
             <input
               type="text"
@@ -164,7 +480,7 @@
               class="ca-input"
               aria-label="Contract address"
             />
-            <button id="copyBtn" class="copy-btn" type="button">
+            <button id="copyBtn" class="copy-btn btn-stamp" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -172,33 +488,133 @@
               <span id="copyText">Copy</span>
             </button>
           </div>
+          <p class="ca-hint">Always verify the contract. Trust no decoy links.</p>
+        </div>
         </div>
       </section>
 
-      <section class="section chart-section" id="chart">
+      <div class="section-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-diamond"></span>
+        <span class="divider-line"></span>
+      </div>
+
+      <section class="section-bleed section chart-section" id="chart">
+        <div class="section-bg" aria-hidden="true">
+          <img src="asset/bg/bg-chart.png" alt="" loading="lazy" decoding="async" />
+          <div class="section-bg-veil"></div>
+        </div>
+        <div class="section-inner">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Markets</span>
+          <span class="rail-label">// WATCH THE CANDLES</span>
           <h2 class="section-title">Live Chart</h2>
+          <p class="section-lead">Not financial advice. Probably. Still looks green from here.</p>
         </div>
         <div class="chart-card reveal">
+          <div class="chart-frame" aria-hidden="true"></div>
           <iframe
             src="https://dexscreener.com/robinhood/0xe170dc96ca10103e0d4c5d9293c5a3a72ee365a5?embed=1&theme=dark&trades=0&info=0"
             class="dex-iframe"
             title="DEXScreener Chart"
           ></iframe>
         </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-diamond"></span>
+        <span class="divider-line"></span>
+      </div>
+
+      <section class="section-bleed section faq-section" id="faq">
+        <div class="section-bg" aria-hidden="true">
+          <img src="asset/bg/bg-faq.png" alt="" loading="lazy" decoding="async" />
+          <div class="section-bg-veil"></div>
+        </div>
+        <div class="section-inner">
+        <div class="section-header reveal">
+          <span class="rail-label">// CREW INTEL</span>
+          <h2 class="section-title">Frequently Ask Questions</h2>
+          <p class="section-lead">Everything the forest wants to know. Read it twice.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>What is Little John?</summary>
+            <p>$JOHN is Little John — the fearless right-hand of Robin Hood, bringing courage, strength, and outlaw spirit to the Robinhood Chain.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which chain is $JOHN on?</summary>
+            <p>Robinhood Chain. Buy via Uniswap with the official contract address — never trust a random DM.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is there a tax?</summary>
+            <p>0% buy / 0% sell. No hidden traps. DYOR. NFA. This is a meme coin with a legendary heart.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I buy $JOHN?</summary>
+            <p>Get a wallet → Open Uniswap on Robinhood Chain → Swap for $JOHN. Full moves are in the How to Buy section above.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where do I verify the CA?</summary>
+            <p>Only use the contract on this site. Copy it from the Contract Address section and double-check every character.</p>
+          </details>
+        </div>
+        </div>
+      </section>
+
+      <section class="crew-cta section-bleed reveal">
+        <div class="section-bg" aria-hidden="true">
+          <img src="asset/bg/bg-community.png" alt="" loading="lazy" decoding="async" />
+          <div class="section-bg-veil veil-strong"></div>
+        </div>
+        <div class="section-inner">
+        <div class="crew-cta-inner">
+          <p class="rail-label">// THE BEAR NEVER SLEEPS</p>
+          <h2>Steal from the charts.<br />Hand the loot to the crew.</h2>
+          <div class="crew-cta-actions">
+            <a
+              href="https://app.uniswap.org/swap?chain=robinhood&inputCurrency=NATIVE&outputCurrency=0xe170dc96ca10103e0d4c5d9293c5a3a72ee365a5"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-stamp"
+            >Buy $JOHN</a>
+            <a href="https://x.com/little_john_x" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-stamp">Join on X</a>
+          </div>
+        </div>
+        </div>
       </section>
     </main>
 
     <footer class="footer">
+      <div class="footer-glow" aria-hidden="true"></div>
       <div class="footer-inner">
         <div class="footer-brand">
           <img src="asset/logo.png" alt="Little John" class="footer-logo" />
           <span>JOHN</span>
         </div>
-        <p class="footer-copy">&copy; 2026 Little John. All rights reserved.</p>
+        <p class="footer-tagline">Courage · Strength · Loyalty</p>
+        <p class="footer-copy">&copy; 2026 Little John. All rights reserved. Not financial advice.</p>
       </div>
     </footer>
+
+    <div class="copy-toast" id="copyToast" role="status" aria-live="polite">Copied to clipboard, merry man.</div>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <figure class="lightbox-figure">
+        <img src="" alt="" id="lightboxImg" />
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
 
     <script src="script.js"></script>
   </body>
