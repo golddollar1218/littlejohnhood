@@ -187,6 +187,35 @@ button {
   width: 100%;
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.nav-buy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #000;
+  background: var(--green-primary);
+  border-radius: var(--radius-full);
+  box-shadow: 0 2px 12px rgba(0, 200, 5, 0.28);
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+}
+
+.nav-buy-btn:hover {
+  background: #00e006;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 200, 5, 0.35);
+}
+
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -403,6 +432,14 @@ button {
   color: var(--text-primary);
 }
 
+.section-lead {
+  max-width: 420px;
+  margin: 14px auto 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
 /* ===== ABOUT ===== */
 .about-body {
   max-width: 640px;
@@ -513,62 +550,68 @@ button {
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* ===== SOCIAL CARDS ===== */
+/* ===== COMMUNITY / SOCIAL ===== */
+.community-section .section-header {
+  margin-bottom: 36px;
+}
+
 .social-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  max-width: 840px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 640px;
   margin: 0 auto;
 }
 
 .social-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 16px 12px;
-  background: var(--bg-card);
+  gap: 14px;
+  padding: 20px 18px;
+  background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  transition: all var(--transition);
+  border-radius: var(--radius-xl);
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
   min-width: 0;
 }
 
 .social-card:hover {
-  background: var(--bg-card-hover);
   border-color: var(--gold-border);
-  transform: translateX(4px);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md), var(--shadow-glow);
 }
 
-.social-card:hover .social-arrow {
-  opacity: 1;
-  transform: translateX(0);
+.social-card:hover .social-cta {
+  background: var(--green-primary);
+  color: #000;
 }
 
 .social-icon {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg-elevated);
-  border-radius: var(--radius-md);
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
   flex-shrink: 0;
 }
 
 .social-icon svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   color: var(--text-primary);
 }
 
 .dex-icon-wrap {
   background: #fff;
+  border-color: transparent;
 }
 
 .dex-icon {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   object-fit: contain;
 }
 
@@ -579,27 +622,31 @@ button {
 
 .social-name {
   display: block;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 .social-desc {
   display: block;
-  font-size: 0.6875rem;
-  color: var(--text-muted);
-  line-height: 1.3;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
 }
 
-.social-arrow {
-  width: 16px;
-  height: 16px;
-  color: var(--gold-primary);
-  opacity: 0;
-  transform: translateX(-8px);
-  transition: all var(--transition);
+.social-cta {
   flex-shrink: 0;
+  padding: 8px 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  background: var(--gold-muted);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-full);
+  transition: background var(--transition), color var(--transition);
 }
 
 /* ===== CONTRACT ADDRESS ===== */
@@ -794,12 +841,18 @@ button {
     display: flex;
   }
 
+  .nav-buy-btn {
+    padding: 8px 14px;
+    font-size: 0.75rem;
+  }
+
   .hero-content {
     margin-top: calc(var(--nav-height) + 30vh);
   }
 
   .social-grid {
     grid-template-columns: 1fr;
+    max-width: 400px;
   }
 
   .tokenomics-metrics {
@@ -858,5 +911,9 @@ button {
 
   .btn {
     width: 100%;
+  }
+
+  .social-cta {
+    display: none;
   }
 }

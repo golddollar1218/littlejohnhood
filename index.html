@@ -28,10 +28,18 @@
           <a href="#community">Community</a>
           <a href="#chart">Chart</a>
         </div>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-          <span></span>
-          <span></span>
-        </button>
+        <div class="nav-actions">
+          <a
+            href="https://app.uniswap.org/swap?chain=robinhood&inputCurrency=NATIVE&outputCurrency=0xcomingsoon"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-buy-btn"
+          >Buy Now</a>
+          <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
     </nav>
 
@@ -96,10 +104,13 @@
         </div>
       </section>
 
-      <section class="section" id="community">
+      <section class="section community-section" id="community">
         <div class="section-header reveal">
           <span class="section-eyebrow">Connect</span>
           <h2 class="section-title">Join the Community</h2>
+          <p class="section-lead">
+            Stay close to the Merry Men — follow the latest raids and track $JOHN live.
+          </p>
         </div>
         <div class="social-grid">
           <a
@@ -118,14 +129,12 @@
             </div>
             <div class="social-info">
               <span class="social-name">X</span>
-              <span class="social-desc">Follow for updates</span>
+              <span class="social-desc">Follow for updates &amp; announcements</span>
             </div>
-            <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
+            <span class="social-cta">Follow</span>
           </a>
           <a
-            href="https://dexscreener.com/robinhood/0xF5666b3e5a136bB35e6652B49bc30bbC858bacAE"
+            href="https://dexscreener.com/robinhood/0xcomingsoon"
             target="_blank"
             rel="noopener noreferrer"
             class="social-card reveal"
@@ -136,11 +145,9 @@
             </div>
             <div class="social-info">
               <span class="social-name">DexScreener</span>
-              <span class="social-desc">Live price & analytics</span>
+              <span class="social-desc">Live price charts &amp; analytics</span>
             </div>
-            <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
+            <span class="social-cta">Chart</span>
           </a>
         </div>
       </section>
@@ -155,7 +162,7 @@
             <input
               type="text"
               id="caInput"
-              value="0xF5666b3e5a136bB35e6652B49bc30bbC858bacAE"
+              value="0xcomingsoon"
               readonly
               class="ca-input"
               aria-label="Contract address"
@@ -179,7 +186,7 @@
         </div>
         <div class="chart-card reveal">
           <iframe
-            src="https://dexscreener.com/robinhood/0xF5666b3e5a136bB35e6652B49bc30bbC858bacAE?embed=1&theme=dark&trades=0&info=0"
+            src="https://dexscreener.com/robinhood/0xcomingsoon?embed=1&theme=dark&trades=0&info=0"
             class="dex-iframe"
             title="DEXScreener Chart"
           ></iframe>
